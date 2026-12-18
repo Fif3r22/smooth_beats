@@ -1,0 +1,32 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17191d">
+  <title>Loop Garden — Grid Controller</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar"><a class="brand" href="#"><span class="brand-icon">✳</span>loop<span>garden</span></a><div class="project-name"><span class="led"></span> LITTLE IDEAS #01 <span class="unsaved">●</span></div><button id="audio-button" class="audio-button">♫ <span>Enable sound</span></button></header>
+  <section class="intro"><div><p class="eyebrow">A PLAYGROUND FOR LOOPS</p><h1>Make a little <em>music.</em></h1><p class="subtitle">Launch a column. Layer your loops. See what happens.</p></div></section>
+  <section class="workspace">
+    <div class="grid-toolbar"><button id="stop-all" class="stop-all">STOP ALL</button><div class="tempo"><button id="tempo-down" aria-label="Slower">-</button><input id="tempo" type="number" min="70" max="200" step="1" value="120" aria-label="Tempo in beats per minute"><small>BPM</small><button id="tempo-up" aria-label="Faster">+</button></div><div class="beat-display" aria-label="Beat in current measure"><span class="beat-caption">BEAT</span><div class="beat-pips"><i></i><i></i><i></i><i></i></div><b id="beat-readout">1</b></div><span class="bar-readout">BAR <b id="bar-number">0</b></span></div>
+    <div class="grid-scroll"><div class="grid" id="grid">
+      <div class="grid-corner"><span>INSTRUMENT</span><span>COLUMNS <i>↘</i></span></div>
+      <div class="scene-head"><button data-scene="0" aria-label="Launch column 1">1</button></div><div class="scene-head"><button data-scene="1" aria-label="Launch column 2">2</button></div><div class="scene-head"><button data-scene="2" aria-label="Launch column 3">3</button></div><div class="scene-head"><button data-scene="3" aria-label="Launch column 4">4</button></div>
+      <div class="instrument"><span class="instrument-icon drum-icon">DR</span><span><b>Drum Pad 1</b><small>DRUMS</small></span></div>
+      <div class="cell drum-cell" data-row="d1" data-col="0"></div><div class="cell drum-cell" data-row="d1" data-col="1"></div><div class="cell drum-cell" data-row="d1" data-col="2"></div><div class="cell drum-cell" data-row="d1" data-col="3"></div>
+      <div class="instrument"><span class="instrument-icon drum-icon">DR</span><span><b>Drum Pad 2</b><small>DRUMS</small></span></div>
+      <div class="cell drum-cell" data-row="d2" data-col="0"></div><div class="cell drum-cell" data-row="d2" data-col="1"></div><div class="cell drum-cell" data-row="d2" data-col="2"></div><div class="cell drum-cell" data-row="d2" data-col="3"></div>
+      <div class="instrument"><span class="instrument-icon synth-icon">SY</span><span><b>Synth 1</b><select class="instrument-wave" data-wave-instrument="s1" aria-label="Synth 1 sound"><option value="sawtooth">SAW</option><option value="square">SQUARE</option></select></span></div>
+      <div class="cell synth-cell" data-row="s1" data-col="0"></div><div class="cell synth-cell" data-row="s1" data-col="1"></div><div class="cell synth-cell" data-row="s1" data-col="2"></div><div class="cell synth-cell" data-row="s1" data-col="3"></div>
+      <div class="instrument"><span class="instrument-icon synth-icon">SY</span><span><b>Synth 2</b><select class="instrument-wave" data-wave-instrument="s2" aria-label="Synth 2 sound"><option value="sawtooth">SAW</option><option value="square">SQUARE</option></select></span></div>
+      <div class="cell synth-cell" data-row="s2" data-col="0"></div><div class="cell synth-cell" data-row="s2" data-col="1"></div><div class="cell synth-cell" data-row="s2" data-col="2"></div><div class="cell synth-cell" data-row="s2" data-col="3"></div>
+    </div></div>
+  </section>
+  <footer>LOOP SOMETHING LOVELY <span>✳</span></footer>
+</main>
+<div id="editor-backdrop" class="backdrop" hidden><section class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title"><header class="editor-head"><div class="editor-heading"><p class="eyebrow" id="editor-kind">CLIP EDITOR</p><h2 id="editor-title">Edit clip</h2></div><div id="editor-inline-controls" class="editor-inline-controls"></div><button id="save-clip" class="save">Save</button><button id="close-editor" class="close" aria-label="Close editor">×</button></header><div id="editor-content"></div><footer class="editor-actions"></footer></section></div>
+<div id="context-menu" class="context-menu" hidden><button data-menu="edit">Edit clip</button><button data-menu="duplicate">Duplicate to...</button><button data-menu="clear">Delete clip</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body></html>
